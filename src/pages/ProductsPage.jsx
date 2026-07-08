@@ -176,7 +176,14 @@ export default function ProductsPage() {
       <CartSummary
         items={cart}
         onRemove={removeFromCart}
-        onCheckout={() => { setIsCartOpen(false); setIsPaymentOpen(true); }}
+        onCheckout={() => {
+          setIsCartOpen(false);
+          if (!currentUser) {
+            setIsLoginOpen(true);
+          } else {
+            setIsPaymentOpen(true);
+          }
+        }}
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         anchorRef={cartButtonRef}
